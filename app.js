@@ -1,28 +1,7 @@
 ﻿"use strict";
 
-// NEXORA — Interactive Experience
-
 document.addEventListener("DOMContentLoaded", () => {
-
-  // 1. Add live digital clock
-  const clock = document.createElement("div");
-  clock.className = "live-clock";
-  clock.setAttribute("aria-label", "Current local time");
-  document.body.appendChild(clock);
-
-  function updateClock() {
-    clock.textContent = new Intl.DateTimeFormat("en-IN", {
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true
-    }).format(new Date());
-  }
-
-  updateClock();
-  setInterval(updateClock, 1000);
-
-  // 2. 3D mouse-follow effect
+  // Interactive 3D orb
   const orb = document.querySelector(".orb-container");
 
   if (orb && window.matchMedia("(pointer: fine)").matches) {
@@ -40,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Scroll reveal animation
+  // Reveal content on scroll
   const revealItems = document.querySelectorAll(
     ".feature-card, .discover h2, .discover .eyebrow"
   );
@@ -61,20 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 4. Interactive navigation
-  document.querySelectorAll('.navbar nav a, .nav-button, .primary-button').forEach((link) => {
-    link.addEventListener("click", () => {
-      document.querySelectorAll(".navbar nav a").forEach((item) => {
-        item.classList.remove("active");
-      });
-
-      if (link.closest("nav")) {
-        link.classList.add("active");
-      }
-    });
-  });
-
-  // 5. Feature card interaction
+  // Card pointer glow
   document.querySelectorAll(".feature-card").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       if (event.pointerType !== "mouse") return;
