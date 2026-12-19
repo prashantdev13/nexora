@@ -23,108 +23,112 @@ const tools = [
   { name: "Runway", icon: "Ru", category: "Audio & Video", description: "Creative AI tools for video generation and editing workflows.", url: "https://runwayml.com", tags: "video editing generation" }
 ];
 
-const grid = document.getElementById("toolGrid");
-const searchInput = document.getElementById("searchInput");
-const filters = document.getElementById("filters");
-const resultCount = document.getElementById("resultCount");
-const emptyState = document.getElementById("emptyState");
-const resetButton = document.getElementById("resetSearch");
 
-let activeCategory = "All";
+// Nexora resilient directory initialization
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const grid = document.getElementById("toolGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filters = document.getElementById("filters");
+    const resultCount = document.getElementById("resultCount");
+    const emptyState = document.getElementById("emptyState");
+    const resetButton = document.getElementById("resetSearch");
 
-function renderTools() {
-  const query = searchInput.value.trim().toLowerCase();
+    const missing = [
+      ["toolGrid", grid],
+      ["searchInput", searchInput],
+      ["filters", filters],
+      ["resultCount", resultCount],
+      ["emptyState", emptyState],
+      ["resetSearch", resetButton]
+    ].filter(item => !item[1]).map(item => item[0]);
 
-  const filtered = tools.filter((tool) => {
-    const matchesCategory = activeCategory === "All" || tool.category === activeCategory;
-    const searchable = `${tool.name} ${tool.category} ${tool.description} ${tool.tags}`.toLowerCase();
-    return matchesCategory && searchable.includes(query);
-  });
+    if (missing.length) {
+      throw new Error("Missing HTML elements: " + missing.join(", "));
+    }
 
-  grid.innerHTML = filtered.map((tool) => `
-    <article class="tool-card">
-      <div class="tool-card-top">
-        <div class="tool-identity">
-          <div class="tool-icon" aria-hidden="true">${tool.icon}</div>
-          <div>
-            <h3 class="tool-name">${tool.name}</h3>
-            <div class="tool-category">${tool.category}</div>
+    let activeCategory = "All";
+
+    function renderTools() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = tools.filter(tool => {
+        const categoryMatch =
+          activeCategory === "All" || tool.category === activeCategory;
+        const searchable =
+          `${tool.name} ${tool.category} ${tool.description} ${tool.tags}`.toLowerCase();
+
+        return categoryMatch && searchable.includes(query);
+      });
+
+      grid.innerHTML = filtered.map(tool => `
+        <article class="tool-card">
+          <div class="tool-card-top">
+            <div class="tool-identity">
+              <div class="tool-icon" aria-hidden="true">${tool.icon}</div>
+              <div>
+                <h3 class="tool-name">${tool.name}</h3>
+                <div class="tool-category">${tool.category}</div>
+              </div>
+            </div>
+            <span class="tool-card-tag">AI TOOL</span>
           </div>
-        </div>
-        <span class="tool-card-tag">AI TOOL</span>
-      </div>
-      <p class="tool-description">${tool.description}</p>
-      <a class="tool-link" href="${tool.url}" target="_blank" rel="noopener noreferrer">
-        Visit official website <span>↗</span>
-      </a>
-    </article>
-  `).join("");
+          <p class="tool-description">${tool.description}</p>
+          <a class="tool-link" href="${tool.url}"
+             target="_blank" rel="noopener noreferrer">
+            Visit official website <span>↗</span>
+          </a>
+        </article>
+      `).join("");
 
-  resultCount.textContent = `${filtered.length} of ${tools.length} tools`;
-  emptyState.hidden = filtered.length !== 0;
-  grid.hidden = filtered.length === 0;
-}
+      resultCount.textContent = `${filtered.length} of ${tools.length} tools`;
+      emptyState.hidden = filtered.length !== 0;
+      grid.hidden = false;
+    }
 
-filters.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-category]");
-  if (!button) return;
+    filters.addEventListener("click", event => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
 
-  activeCategory = button.dataset.category;
+      activeCategory = button.dataset.category;
 
-  filters.querySelectorAll(".filter-button").forEach((item) => {
-    const selected = item === button;
-    item.classList.toggle("active", selected);
-    item.setAttribute("aria-pressed", String(selected));
-  });
+      filters.querySelectorAll(".filter-button").forEach(item => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
 
-  renderTools();
-});
-
-searchInput.addEventListener("input", renderTools);
-
-resetButton.addEventListener("click", () => {
-  searchInput.value = "";
-  activeCategory = "All";
-
-  filters.querySelectorAll(".filter-button").forEach((button) => {
-    const selected = button.dataset.category === "All";
-    button.classList.toggle("active", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-
-  renderTools();
-});
-
-const orb = document.querySelector(".orb-container");
-
-if (orb && window.matchMedia("(pointer: fine)").matches) {
-  orb.addEventListener("mousemove", (event) => {
-    const rect = orb.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    orb.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
-  });
-
-  orb.addEventListener("mouseleave", () => {
-    orb.style.transform = "";
-  });
-}
-
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+      renderTools();
     });
-  }, { threshold: 0.1 });
 
-  document.querySelectorAll(".tool-card, .about-copy").forEach((element) => {
-    element.classList.add("reveal");
-    observer.observe(element);
-  });
-}
+    searchInput.addEventListener("input", renderTools);
 
-renderTools();
-console.log("NEXORA directory initialized:", tools.length, "tools");
+    resetButton.addEventListener("click", () => {
+      searchInput.value = "";
+      activeCategory = "All";
+
+      filters.querySelectorAll(".filter-button").forEach(button => {
+        const selected = button.dataset.category === "All";
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+
+      renderTools();
+    });
+
+    renderTools();
+    console.log("NEXORA READY:", tools.length, "tools loaded");
+  } catch (error) {
+    console.error("NEXORA INITIALIZATION ERROR:", error);
+
+    const grid = document.getElementById("toolGrid");
+    if (grid) {
+      grid.hidden = false;
+      grid.innerHTML = `
+        <div class="loading-state">
+          Nexora could not load the directory.
+          Please refresh the page. Technical details are in the browser console.
+        </div>`;
+    }
+  }
+});
