@@ -3,55 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Nexora — Explore technology, discover intelligent tools, and create something extraordinary.">
-  <title>Nexora — Explore. Discover. Create.</title>
+  <meta name="theme-color" content="#07090f">
+  <meta name="description" content="Discover useful AI tools for writing, research, design, coding, productivity and creativity with Nexora.">
+  <title>Nexora — Discover the World of AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
   <header class="navbar">
-    <a class="logo" href="#">NEXORA<span>.</span></a>
-    <nav>
+    <a class="logo" href="#home">NEXORA<span>.</span></a>
+    <nav class="nav-links">
       <a href="#home">Home</a>
-      <a href="#discover">Discover</a>
-      <a href="#tools">AI Tools</a>
+      <a href="#directory">AI Tools</a>
       <a href="#about">About</a>
     </nav>
-    <a class="nav-button" href="#discover">Explore ↗</a>
+    <a class="nav-button" href="#directory">Explore tools <span>↗</span></a>
   </header>
 
   <main>
     <section class="hero" id="home">
       <div class="hero-content">
-        <p class="eyebrow">THE NEXT DIGITAL FRONTIER</p>
-        <h1>Think Beyond.<br><span>Explore Nexora.</span></h1>
-        <p class="hero-description">Discover powerful technology, intelligent tools, and ideas shaping tomorrow.</p>
-        <a class="primary-button" href="#discover">Start Exploring ↗</a>
+        <div class="eyebrow"><span class="status-dot"></span> YOUR AI DISCOVERY PLATFORM</div>
+        <h1>Discover the tools.<br><span>Shape the future.</span></h1>
+        <p class="hero-description">Explore powerful AI tools, discover new possibilities, and find the right technology for your next big idea.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#directory">Explore AI tools <span>↗</span></a>
+          <a class="secondary-button" href="#about">About Nexora</a>
+        </div>
+        <div class="hero-note"><span>✦</span> A growing directory for curious minds and creators.</div>
       </div>
-      <div class="orb-container">
+
+      <div class="orb-container" aria-hidden="true">
+        <div class="orb-glow"></div>
         <div class="orb"></div>
         <div class="orb-ring"></div>
         <div class="orb-ring ring-two"></div>
+        <div class="orb-ring ring-three"></div>
         <div class="floating-label">INTELLIGENCE / 001</div>
+        <div class="orb-caption">EXPLORE BEYOND LIMITS</div>
       </div>
     </section>
 
-    <section class="discover" id="discover">
-      <p class="eyebrow">DISCOVER WHAT'S NEXT</p>
-      <h2>One platform.<br><span>Endless possibilities.</span></h2>
-      <div class="cards" id="tools">
-        <article class="feature-card"><span>✦ / 01</span><h3>AI & Intelligence</h3><p>Explore AI concepts, useful platforms, and intelligent workflows.</p><span class="coming-soon">COMING SOON</span></article>
-        <article class="feature-card"><span>◈ / 02</span><h3>Digital Tools</h3><p>Discover practical tools that make everyday work easier.</p><span class="coming-soon">COMING SOON</span></article>
-        <article class="feature-card"><span>⌘ / 03</span><h3>Future Technology</h3><p>Understand the innovations transforming our digital world.</p><span class="coming-soon">COMING SOON</span></article>
+    <section class="directory section" id="directory">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">THE NEXORA DIRECTORY</p>
+          <h2>Find your next<br><span>favorite AI tool.</span></h2>
+        </div>
+        <p class="section-description">A curated starting point for exploring AI platforms across different fields. Check each provider's website for current features and pricing.</p>
+      </div>
+
+      <div class="directory-toolbar">
+        <label class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search tools, categories or use cases..." autocomplete="off">
+          <kbd>SEARCH</kbd>
+        </label>
+        <div class="result-count" id="resultCount" aria-live="polite">Loading tools...</div>
+      </div>
+
+      <div class="filters" id="filters" aria-label="Filter AI tools">
+        <button class="filter-button active" data-category="All">All tools</button>
+        <button class="filter-button" data-category="Writing">Writing</button>
+        <button class="filter-button" data-category="Research">Research</button>
+        <button class="filter-button" data-category="Design">Design</button>
+        <button class="filter-button" data-category="Coding">Coding</button>
+        <button class="filter-button" data-category="Productivity">Productivity</button>
+        <button class="filter-button" data-category="Audio & Video">Audio & Video</button>
+      </div>
+
+      <div class="tool-grid" id="toolGrid">
+        <div class="loading-state">Preparing your discovery experience...</div>
+      </div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon">⌕</div>
+        <h3>No matching tools found</h3>
+        <p>Try another search term or choose a different category.</p>
+        <button class="secondary-button" id="resetSearch">Clear filters</button>
+      </div>
+
+      <p class="directory-disclaimer">Nexora is an independent discovery directory. Tool names and trademarks belong to their respective owners. Listing does not imply endorsement or partnership.</p>
+    </section>
+
+    <section class="about-section section" id="about">
+      <div class="about-orbit">N.</div>
+      <div class="about-copy">
+        <p class="eyebrow">ABOUT NEXORA</p>
+        <h2>Technology moves fast.<br><span>Stay curious.</span></h2>
+        <p>Nexora is a growing discovery platform designed to make exploring artificial intelligence and digital technology simpler. Our goal is to help people find useful tools, understand new ideas, and create with confidence.</p>
+        <a class="text-link" href="#directory">Start discovering <span>↗</span></a>
       </div>
     </section>
   </main>
 
-  <footer id="about">
-    <a class="logo" href="#">NEXORA<span>.</span></a>
-    <p>Explore. Discover. Create.</p>
-    <small>© 2026 Nexora. All rights reserved.</small>
+  <footer class="footer">
+    <div class="footer-main">
+      <div>
+        <a class="logo" href="#home">NEXORA<span>.</span></a>
+        <p>Explore. Discover. Create.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#directory">AI Tools</a>
+        <a href="#about">About</a>
+        <a href="mailto:hello@nexora.example">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Nexora. All rights reserved.</small>
+      <small>Built for curious minds.</small>
+    </div>
   </footer>
-  <script src="app.js"></script>
 </body>
 </html>
-
